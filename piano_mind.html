@@ -1319,6 +1319,9 @@ body.mode-smooth .home-item { background:#fff; border:1px solid #e8e8e8; }
 }
 @media (max-width: 600px) { #app { padding-top:3.6rem; } body.on-home #app { padding-top:1rem; } .pf-mini .btn { min-height:0 !important; padding:0.35rem 1rem !important; font-size:0.85rem !important; } }
 @media (max-width: 380px) { #app { padding-top:3.4rem; } }
+.made-by { font-size:1rem; margin:0.2rem 0 0.6rem; color:#2c5f8a; }
+.made-by strong { color:var(--accent, #7c6fef); }
+body.theme-dark .made-by, body.mode-neon .made-by { color:#e8e4f8; }
 </style>
 </head>
 <body>
@@ -6462,6 +6465,7 @@ function render(page) {
     }
     h += `<div class="card">`;
     h += `<p style="font-size:1.15rem;line-height:1.6;color:#0f2744;font-weight:700;margin:0.4rem 0">Welcome to PianoMind Studios\u2014where musical discovery meets play!</p>`;
+    h += `<p class="made-by">🎹 Made by <strong>Amaya Theresa Jobin</strong></p>`;
     h += `<p style="font-size:1.05rem;line-height:1.7;color:#2c3e50;margin:0.8rem 0">Designed specifically for children, PianoMind Studios turns learning music into an exciting, interactive adventure. Through fun, game-based activities, young learners build real musical skills while exploring a vibrant world where they can customise their own unique characters, unlock achievements, and grow at their own pace.</p>`;
     h += `<p style="font-size:1.05rem;line-height:1.7;color:#2c3e50;margin:0.8rem 0">As every child\u2019s musical journey unfolds, PianoMind Studios evolves right alongside them. We are continuously improving our platform, adding new features, and listening closely to feedback from families and educators to make the experience even more magical.</p>`;
     h += `</div>`;
