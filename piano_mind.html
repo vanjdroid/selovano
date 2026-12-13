@@ -4,16 +4,16 @@
 <meta charset="UTF-8">
 <meta name="google-site-verification" content="ojxPP9ey7xpFCkseQjKWK_MIrdHPwjNAbp04zlqHIAY" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PianoMind Studios — free piano practice games</title>
+<title>Selovano — free piano practice games</title>
 <meta name="description" content="Free piano practice games for children and anyone who finds music theory hard: note reading, intervals on the staff, chords, Mystery Melody, Boss Battles and printable homework.">
-<link rel="canonical" href="https://vanjdroid.github.io/pianomind-studios/piano_mind.html">
+<link rel="canonical" href="https://vanjdroid.github.io/selovano/piano_mind.html">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#dcebfd">
 <link rel="icon" type="image/png" href="icon-clef-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="PianoMind">
+<meta name="apple-mobile-web-app-title" content="Selovano">
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
@@ -543,9 +543,9 @@ h1 {
 .ld-spin { width:22px; height:22px; border-width:3px; margin:0; flex:0 0 auto; }
 .ld-right { width:clamp(120px, 34vw, 300px); position:relative; overflow:hidden;
   -webkit-mask-image:linear-gradient(transparent, #000 12%, #000 88%, transparent); mask-image:linear-gradient(transparent, #000 12%, #000 88%, transparent); }
-.ld-strip { position:absolute; inset:0; background:url('loading_icons.jpg') repeat-y center 0 / 100% auto; animation:ldScroll 9s linear infinite; }
+.ld-strip { position:absolute; inset:0; background:url('loading_icons_sv.jpg') repeat-y center 0 / 100% auto; animation:ldScroll 9s linear infinite; }
 /* moves exactly one picture-height per loop, so the joins never show */
-@keyframes ldScroll { from { background-position:center 0; } to { background-position:center calc(-1 * var(--tile, 455px)); } }
+@keyframes ldScroll { from { background-position:center 0; } to { background-position:center calc(-1 * var(--tile, 450px)); } }
 @keyframes ldPulse { from { transform:rotate(-6deg) scale(1); } to { transform:rotate(-6deg) scale(1.05); } }
 @keyframes ldPop { from { transform:rotate(-6deg) scale(0.6); opacity:0; } to { transform:rotate(-6deg) scale(1); opacity:1; } }
 @media (prefers-reduced-motion: reduce) { .ld-strip, .ld-splash, .ld-splash.pop { animation:none !important; } }
@@ -1654,7 +1654,7 @@ const TEACH_GAMES = {
   rhythm:   { name: 'Rhythm Training', icon: '🥁', rounds: false, levels: [['easy','Easy'],['medium','Medium'],['hard','Hard'],['dotted','Dotted'],['syncopation','Syncopation'],['master','Master']] },
   ta:       { name: 'Time Attack', icon: '⏱️', rounds: false, levels: [['notes_easy','Notes · Easy'],['notes_hard','Notes · Hard'],['intervals','Intervals']] },
 };
-const APP_URL = 'https://vanjdroid.github.io/pianomind-studios/piano_mind.html';
+const APP_URL = 'https://vanjdroid.github.io/selovano/piano_mind.html';
 function teachLinkFor(g, lv, n) { return APP_URL + '?play=' + g + '&level=' + encodeURIComponent(lv) + (TEACH_GAMES[g].rounds ? '&rounds=' + n : ''); }
 // Read a teacher link once, when the app opens
 const TEACH_REQ = (function() {
@@ -1907,7 +1907,7 @@ function weeklyData() {
 function weeklyText() {
   const w = weeklyData(), name = S.name || 'Student';
   const nice = d => new Date(d + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
-  let t = `PianoMind Studios — weekly report for ${name}\n${nice(w.days[0])} to ${nice(w.days[6])}\n\n`;
+  let t = `Selovano — weekly report for ${name}\n${nice(w.days[0])} to ${nice(w.days[6])}\n\n`;
   t += `Practised on ${w.activeDays} of 7 days · ${w.mins} minutes · ${w.totalGames} games\n`;
   t += `Streak: ${w.streak} day${w.streak === 1 ? '' : 's'}\n`;
   if (w.avg !== null) t += `Average score: ${w.avg}%` + (w.early !== null && w.late !== null ? ` (start of week ${w.early}%, end of week ${w.late}%)` : '') + `\n`;
@@ -1925,30 +1925,35 @@ function copyWeekly() {
 }
 function shareWeekly() {
   const text = weeklyText();
-  if (navigator.share) navigator.share({ title: 'My PianoMind week', text: text }).catch(() => {});
+  if (navigator.share) navigator.share({ title: 'My Selovano week', text: text }).catch(() => {});
   else copyWeekly();
 }
 
 // ═══════════════════════════════════
 //  MORE EASTER EGGS (12) + the secrets counter
 // ═══════════════════════════════════
-const SECRET_IDS = ['konami', 'face', 'cage', 'egg', 'cabbage', 'chromatic', 'woodpecker', 'dizzy', 'tickle', 'mozart', 'beethoven', 'doremi'];
+const SECRET_IDS = ['konami', 'face', 'cage', 'egg', 'cabbage', 'chromatic', 'woodpecker', 'dizzy', 'tickle', 'mozart', 'beethoven', 'doremi',
+  'baggage', 'cafe', 'badge', 'chopin', 'hanon', 'pebbles', 'maxspeed', 'snail'];   // last 8 added November 2026
 const SECRET_TOTAL = SECRET_IDS.length + 2;   // + B-A-C-H and the moonwalk
 function secretsFound() {
   const d = loadScores();
   return (d._secrets || []).filter(x => SECRET_IDS.includes(x)).length + (d._bach ? 1 : 0) + (d._moonwalk ? 1 : 0);
 }
 function foundSecret(id, icon, title, body) {
-  const d = loadScores(), list = d._secrets || [], isNew = !list.includes(id);
-  if (isNew) { d._secrets = list.concat(id); try { localStorage.setItem('pms_scores', JSON.stringify(d)); } catch(e) {} }
+  // Every secret works again and again. Only the first time adds to the count.
+  const d = loadScores(); let isNew;
+  if (id === 'bach' || id === 'moonwalk') { isNew = !d['_' + id]; d['_' + id] = true; }   // these two were saved this way first
+  else { const list = d._secrets || []; isNew = !list.includes(id); if (isNew) d._secrets = list.concat(id); }
+  if (isNew) { try { localStorage.setItem('pms_scores', JSON.stringify(d)); } catch(e) {} }
   closePops(true);   // a new secret replaces any open pop-up, so nothing is missed
   const el = document.createElement('div');
   el.className = 'secret-pop'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true');
   el.innerHTML = `<div class="secret-card"><div style="font-size:2.2rem">${icon}</div><strong>${title}</strong><p>${body}</p>
-    <p class="caption">${isNew ? '🥚 Secret found! ' : ''}${secretsFound()} of ${SECRET_TOTAL} secrets found.</p>
+    <p class="caption">${isNew ? '🥚 New secret found! ' : '🔁 You found this one again! '}${secretsFound()} of ${SECRET_TOTAL} secrets found.</p>
     <button class="btn btn-lilac" onclick="closePops()">Cool!</button></div>`;
   popOpen(el);
-  if (isNew) { confetti(); checkAchievements(); cloudSave(); }
+  confetti();
+  if (isNew) { checkAchievements(); cloudSave(); }
 }
 // Free piano: spell words with note names, play a chromatic run, or be a woodpecker
 const PIANO_WORDS = {
@@ -1956,6 +1961,9 @@ const PIANO_WORDS = {
   FACE:    ['face', '🙂', 'F-A-C-E!', 'F, A, C and E are the notes in the <b>spaces</b> of the treble clef, from bottom to top.'],
   CAGE:    ['cage', '🤫', 'C-A-G-E!', 'John Cage wrote a piece called <i>4′33″</i>. The pianist sits at the piano and plays nothing for 4 minutes and 33 seconds. The music is the sounds in the room!'],
   EGG:     ['egg', '🥚', 'E-G-G!', 'You found an egg inside an Easter egg!'],
+  BAGGAGE: ['baggage', '🧳', 'B-A-G-G-A-G-E!', 'Another 7-letter word made only of note names. Pack your bags!'],
+  CAFE:    ['cafe', '☕', 'C-A-F-E!', 'Time for a music break. Hot chocolate for Pebbles, please.'],
+  BADGE:   ['badge', '🏅', 'B-A-D-G-E!', 'You spelled a badge with notes. Here is a gold one for you!'],
 };
 const eggState = { letters: '', notes: [], taps: [], konami: [], logo: [], tickle: [] };
 function pianoEggs(n) {
@@ -1974,6 +1982,9 @@ function pianoEggs(n) {
 const TYPED_EGGS = {
   mozart: ['mozart', '🎻', 'Mozart!', 'Wolfgang Amadeus Mozart wrote his first little pieces when he was about 5 years old.'],
   beethoven: ['beethoven', '🎼', 'Beethoven!', 'Beethoven kept writing music even after he lost his hearing. He wrote his famous Ninth Symphony when he was almost completely deaf.'],
+  chopin: ['chopin', '🎹', 'Chopin!', 'Frédéric Chopin wrote almost all of his music for the piano. He is sometimes called the poet of the piano.'],
+  hanon: ['hanon', '✋', 'Hanon!', 'Charles-Louis Hanon published his finger exercises, <i>The Virtuoso Pianist</i>, in 1873. The first 20 are in the Hanon page of this app.'],
+  pebbles: ['pebbles', '🦖', 'That\'s me!', 'Hi! I\'m Pebbles. Thanks for practising with me today.'],
   doremi: ['doremi', '🎶', 'Do, Re, Mi!', 'About 1,000 years ago a monk called Guido of Arezzo named the notes after the first sound of each line of a hymn. "Do" used to be called "Ut"!'],
 };
 function typedEgg(word) { const e = TYPED_EGGS[word]; if (!e) return false; foundSecret(e[0], e[1], e[2], e[3]); return true; }
@@ -2043,7 +2054,7 @@ function loadingFacts() {
     `Time Attack has ${n(() => Object.keys(TA_MODES).length, 3)} modes. Can you beat your best? ⏱️`,
     'The 1-minute quiz picks games for your level 🎯',
     'Send your weekly report to your teacher from the Me tab 📋',
-    `There are ${n(() => SECRET_TOTAL, 14)} secrets hidden in PianoMind. How many have you found? 🥚`,
+    `There are ${n(() => SECRET_TOTAL, 14)} secrets hidden in Selovano. How many have you found? 🥚`,
     'Try spelling words on the free piano using note names… 🤔',
     'Pebbles is a dinosaur. A very musical dinosaur 🦖',
     'Composers like secrets too. Try typing a famous one\'s name in Note Reading 🎻',
@@ -2055,17 +2066,17 @@ function loadingScreen(msg) {
   let i = Math.floor(Math.random() * facts.length);
   const app = document.getElementById('app');
   app.innerHTML = `<div class="ld"><div class="ld-left">
-      <div class="ld-title">PianoMind<span>STUDIOS</span></div>
+      <div class="ld-title">Selovano</div>
       <div class="ld-splash" id="ldSplash">${facts[i]}</div>
       <div class="ld-msg" role="status"><span class="loading-spinner ld-spin" aria-hidden="true"></span>${msg}</div>
     </div><div class="ld-right" aria-hidden="true"><div class="ld-strip"></div></div></div>`;
   const strip = app.querySelector('.ld-strip');
-  if (strip) strip.style.setProperty('--tile', (strip.clientWidth * 455 / 300) + 'px');   // the picture is 300 × 455
+  if (strip) strip.style.setProperty('--tile', (strip.clientWidth * 450 / 300) + 'px');   // the picture is 300 × 450
   clearInterval(loadingTimer);
   loadingTimer = setInterval(() => {
     const el = document.getElementById('ldSplash');
     if (!el) { clearInterval(loadingTimer); return; }   // the app has moved on
-    const st = document.querySelector('.ld-strip'); if (st) st.style.setProperty('--tile', (st.clientWidth * 455 / 300) + 'px');   // phone turned? re-measure
+    const st = document.querySelector('.ld-strip'); if (st) st.style.setProperty('--tile', (st.clientWidth * 450 / 300) + 'px');   // phone turned? re-measure
     let j; do { j = Math.floor(Math.random() * facts.length); } while (j === i && facts.length > 1);
     i = j;
     el.classList.remove('pop'); void el.offsetWidth; el.textContent = facts[i]; el.classList.add('pop');
@@ -2090,10 +2101,16 @@ const HOME_SHORT = {
   'Daily Challenge': "Today's game", 'Piano Keys': 'Play freely', 'Scale Explorer': 'See and play scales', 'Hanon Exercises': 'Finger exercises',
   'Metronome': 'Keep the beat', 'Teacher Links': 'Links for a class', 'Rhythm Training': 'Tap the rhythm', 'Sight Reading': 'Play as notes scroll',
   'Tricky Notes': 'Your mistakes', 'Music Theory': 'Short lessons', 'Grade Exercises': 'Grades 1 to 6', 'Song Library': 'Play real songs',
-  'Printable Homework': 'Print a worksheet', 'Chord Mixer': 'Build chord patterns', 'My Progress': 'Your charts', 'My Week': 'Last 7 days',
+  'Printable Homework': 'Print a worksheet', 'Selovano Tests': 'Theory words ↗', 'Chord Mixer': 'Build chord patterns', 'My Progress': 'Your charts', 'My Week': 'Last 7 days',
   'Achievements': 'Win trophies', 'Applause': 'Send a clap', 'Pebbles Wardrobe': 'Dress up Pebbles', 'Get the App': 'Install it',
   'Send Feedback': 'Tell us', 'Settings': 'Looks and sound'
 };
+// Selovano Tests (was ClefPrep): the sister app for theory words (Grades 1 to 5). It is a separate website, so it opens in a new tab.
+const CLEFPREP_URL = 'https://vanjdroid.github.io/selovano-tests/';
+function openClefPrep() {
+  if (!navigator.onLine) { alert('Selovano Tests needs the internet. Connect, then try again.'); return; }
+  window.open(CLEFPREP_URL, '_blank', 'noopener');
+}
 function learnPathHtml() {
   const d = loadScores(), done = LEARN_PATH.map(st => !!d[st.key]), next = done.indexOf(false);
   let hidden = false; try { hidden = localStorage.getItem('pms_path_hidden') === 'yes'; } catch(e) {}
@@ -3130,9 +3147,6 @@ function bossNext() {
 // ── Easter egg: Pebbles moonwalks (faces one way, glides the other) ──
 function moonwalk() {
   if (document.querySelector('.mw-stage')) return;
-  const d = loadScores(); d._moonwalk = true;
-  try { localStorage.setItem('pms_scores', JSON.stringify(d)); } catch(e) {}
-  checkAchievements(); cloudSave();
   // a short, original funky bass line (not from any song)
   try {
     const ctx = getAudioCtx(), t0 = ctx.currentTime + 0.05;
@@ -3142,7 +3156,7 @@ function moonwalk() {
   st.className = 'mw-stage';
   st.innerHTML = `<div class="mw-glide"><div class="mw-step"><img src="pebbles_moonwalk.png" alt="" class="mw-dino"><div class="mw-shadow"></div></div><span class="mw-n mw-n1">♪</span><span class="mw-n mw-n2">♫</span><span class="mw-n mw-n3">♪</span></div><div class="mw-label">🕺 Pebbles is moonwalking!</div>`;
   document.body.appendChild(st);
-  setTimeout(() => st.remove(), 5200);
+  setTimeout(() => { st.remove(); foundSecret('moonwalk', '🕺', 'Moonwalk!', 'Pebbles glided backwards while walking forwards. Smooth moves!'); }, 5200);
 }
 
 // ── Easter egg: play B♭ A C B on the free piano (that's B-A-C-H in German note names) ──
@@ -3151,17 +3165,7 @@ function secretCheck(n) {
   S.secretSeq = (S.secretSeq || []).concat(n).slice(-4);
   if (S.secretSeq.join() !== BACH_NOTES.join()) return;
   S.secretSeq = [];
-  const d = loadScores(); d._bach = true;
-  try { localStorage.setItem('pms_scores', JSON.stringify(d)); } catch(e) {}
-  confetti(); checkAchievements(); cloudSave();
-  const el = document.createElement('div');
-  el.className = 'secret-pop';
-  el.innerHTML = `<div class="secret-card"><div style="font-size:2.2rem">🎼</div><strong>You found the secret!</strong>
-    <p>You played B♭ – A – C – B.</p><p>In German, B♭ is called <b>B</b> and B is called <b>H</b>. So those notes spell <b>BACH</b>.</p>
-    <p>J.S. Bach hid his own name as a tune. He used it in <i>The Art of Fugue</i>.</p>
-    <button class="btn btn-lilac" onclick="closePops()">Cool!</button></div>`;
-  closePops(true); el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true');
-  popOpen(el);
+  foundSecret('bach', '🎼', 'You found B-A-C-H!', 'You played B♭ – A – C – B. In German, B♭ is called <b>B</b> and B is called <b>H</b>. So those notes spell <b>BACH</b>. J.S. Bach hid his own name as a tune in <i>The Art of Fugue</i>.');
 }
 
 // ═══════════════════════════════════
@@ -3639,7 +3643,7 @@ const ACHIEVEMENTS = [
   { id: 'secret_bach', name: 'B-A-C-H', desc: 'Find the secret hidden in the free piano', icon: '🎼', check: d => !!d._bach },
   { id: 'secret_moonwalk', name: 'Smooth Moves', desc: 'Find the secret hidden in Note Reading', icon: '🕺', check: d => !!d._moonwalk },
   { id: 'secret_hunter', name: 'Secret Hunter', desc: 'Find 5 hidden secrets', icon: '🔍', check: d => ((d._secrets || []).length + (d._bach ? 1 : 0) + (d._moonwalk ? 1 : 0)) >= 5 },
-  { id: 'secret_all', name: 'Egg-cellent!', desc: 'Find every hidden secret', icon: '🥚', check: d => ((d._secrets || []).length + (d._bach ? 1 : 0) + (d._moonwalk ? 1 : 0)) >= 14 },
+  { id: 'secret_all', name: 'Egg-cellent!', desc: 'Find every hidden secret', icon: '🥚', check: d => ((d._secrets || []).filter(x => SECRET_IDS.includes(x)).length + (d._bach ? 1 : 0) + (d._moonwalk ? 1 : 0)) >= SECRET_TOTAL },
 ];
 
 
@@ -3842,7 +3846,7 @@ const INSTRUMENTS = {
   musicbox:    { name: 'Music Box',       icon: '🎁', desc: 'Tiny, twinkly and sweet' },
   organ:       { name: 'Organ',           icon: '⛪', desc: 'Holds the note, like a church organ' },
   retro:       { name: 'Retro 8-bit',     icon: '👾', desc: 'Video-game chiptune' },
-  classic:     { name: 'Classic Beep',    icon: '🔔', desc: 'The original PianoMind sound' }
+  classic:     { name: 'Classic Beep',    icon: '🔔', desc: 'The original Selovano sound' }
 };
 function getInstrument() { const i = localStorage.getItem('pms_instrument'); return INSTRUMENTS[i] ? i : 'realpiano'; }
 
@@ -4838,7 +4842,7 @@ function pebbles(mood, width) {
 // App logo (treble clef) — used in the main spots instead of Pebbles
 function appLogo(size) {
   var src = size > 150 ? 'icon-clef-512.png' : 'icon-clef-192.png';
-  return `<img class="app-logo" src="${src}" width="${size}" height="${size}" alt="PianoMind Studios logo">`;
+  return `<img class="app-logo" src="${src}" width="${size}" height="${size}" alt="Selovano logo">`;
 }
 
 // ── Profile picture ──
@@ -4956,10 +4960,10 @@ function makeWorksheet() {
     seen.add(key); qs.push(q);
   }
   const T = HW_TYPES[type], date = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
-  const head = (title) => `<div class="hd"><div><div class="brand">PianoMind Studios</div><h1>${title}</h1><div class="meta">${T.name} · ${level}${type !== 'intervals' ? ' · ' + ({treble:'Treble clef',bass:'Bass clef',both:'Treble & bass clef'})[clef] : ' · Treble clef'}</div></div>
+  const head = (title) => `<div class="hd"><div><div class="brand">Selovano</div><h1>${title}</h1><div class="meta">${T.name} · ${level}${type !== 'intervals' ? ' · ' + ({treble:'Treble clef',bass:'Bass clef',both:'Treble & bass clef'})[clef] : ' · Treble clef'}</div></div>
     <div class="fields"><div>Name: <span></span></div><div>Date: <span>${title === 'Answer Key' ? date : ''}</span></div><div>Score: <span class="sc">&nbsp;&nbsp;&nbsp;&nbsp;/ ${qs.length}</span></div></div></div>`;
   const grid = (withAnswers) => `<div class="grid">${qs.map((q, i) => `<div class="q"><div class="qn">${i + 1}${q.label ? ` <b>Draw: ${q.label}</b>` : ''}</div>${hwStaffSvg(q.clef, withAnswers ? q.keyNotes : q.notes, q.layout)}<div class="ans">${withAnswers ? q.answer : ''}</div></div>`).join('')}</div>`;
-  const html = `<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>PianoMind Homework — ${T.name}</title>
+  const html = `<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Selovano Homework — ${T.name}</title>
 <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&family=Noto+Music&display=swap" rel="stylesheet">
 <style>
 @page { size: A4; margin: 14mm; }
@@ -4981,7 +4985,7 @@ h1 { margin:2px 0; font-size:24px; } .meta { font-size:12px; color:#444; }
 @media print { .bar { display:none; } }
 </style></head><body>
 <div class="bar">Your worksheet is ready. <button onclick="window.print()">🖨️ Print / Save as PDF</button></div>
-<div class="page">${head('Homework')}<div class="task">${T.task}</div>${grid(false)}<div class="foot">Made with PianoMind Studios · vanjdroid.github.io/pianomind-studios</div></div>
+<div class="page">${head('Homework')}<div class="task">${T.task}</div>${grid(false)}<div class="foot">Made with Selovano · vanjdroid.github.io/selovano</div></div>
 <div class="page">${head('Answer Key')}<div class="task">For the teacher or parent: answers are in red.${type === 'draw' ? ' Any octave of the right note is correct.' : ''}</div>${grid(true)}</div>
 <script>document.fonts.ready.then(function(){ setTimeout(function(){ window.print(); }, 300); });<\/script>
 </body></html>`;
@@ -5146,7 +5150,7 @@ function renderSidebar(page) {
   var x = '';
   x += `<div class="side-logo" onclick="setHomeTab('practice')">`;
   x += appLogo(46);
-  x += `<div>PianoMind<br><span>Studios</span></div></div>`;
+  x += `<div>Selovano</div></div>`;
   x += link(page === 'home' && tab === 'practice', "setHomeTab('practice')", '🎮', 'Practice');
   x += link(page === 'home' && tab === 'tools', "setHomeTab('tools')", '🎵', 'Tools');
   x += link(page === 'home' && tab === 'learn', "setHomeTab('learn')", '📚', 'Learn');
@@ -5192,11 +5196,11 @@ function render(page) {
 
   // ── LOGIN ──
   if (page === 'login') {
-    h += `<h1 class="sr-only">Sign in to PianoMind Studios</h1>`;
+    h += `<h1 class="sr-only">Sign in to Selovano</h1>`;
     h += `<div class="welcome-wrap">`;
     h += `<div class="welcome-card">`;
     h += `<div class="welcome-logo" style="margin-bottom:0.4rem">${appLogo(84)}</div>`;
-    h += `<div class="welcome-title">PianoMind<br>Studios</div>`;
+    h += `<div class="welcome-title">Selovano</div>`;
     if (S.deletedMsg) h += `<div class="alert alert-success">${S.deletedMsg}</div>`;
     if (location.hash === '#delete') h += `<div class="alert alert-error">Sign in to delete your account.</div>`;
     h += `<div class="welcome-sub" style="margin-bottom:1rem">Piano practice games. Free, no ads.</div>`;
@@ -5219,7 +5223,7 @@ function render(page) {
     h += `<div class="welcome-card">`;
     h += `<div class="welcome-logo">${appLogo(150)}</div>`;
     h += `<div class="welcome-notes">🎵 🎹 🎶</div>`;
-    h += `<div class="welcome-title">PianoMind<br>Studios</div>`;
+    h += `<div class="welcome-title">Selovano</div>`;
     h += `<div class="welcome-sub">Your music practice buddy!</div>`;
     h += `</div>`;
     h += `<button class="welcome-play" onclick="if(!localStorage.getItem('pms_tutorial_done')){S.firstRun=true;profileStart()}else{render('home')}">▶ Play</button>`;
@@ -5230,7 +5234,7 @@ function render(page) {
   else if (page === 'tutorial') {
     var tStep = S.tutorialStep || 0;
     var tSteps = [
-      { title: 'Welcome!', icon: '👋', text: 'This is PianoMind Studios. It helps you practise music skills, like ear training and note reading.' },
+      { title: 'Welcome!', icon: '👋', text: 'This is Selovano. It helps you practise music skills, like ear training and note reading.' },
       { title: 'Home Screen', icon: '🏠', text: 'The home screen has four tabs. Practice has the games. Tools has scales, the metronome and Hanon. Learn has theory lessons and grade exercises. Me shows your progress, trophies and settings.' },
       { title: 'Ear Training', icon: '🎵', text: 'You hear C first, then a mystery note. Compare it to C and pick its name. You don\'t need perfect pitch (naming notes with no help). There are six levels.' },
       { title: 'Note Reading', icon: '🎼', text: 'A note appears on the staff. You type its name. Practise treble clef, bass clef, or both. Higher levels add sharps and flats.' },
@@ -5270,7 +5274,7 @@ function render(page) {
 
   // ── HOME ──
   else if (page === 'home') {
-    h += `<h1 class="sr-only">PianoMind Studios home</h1>`;
+    h += `<h1 class="sr-only">Selovano home</h1>`;
     const homeData = loadScores();
     // A streak only counts if you played today or yesterday (dates match how the app saves them)
     var todayK = localDay(0), yestK = localDay(1);
@@ -5332,6 +5336,7 @@ function render(page) {
     } else if (S.homeTab === 'learn') {
       items = [
         {go:"startFromHome('theory')",icon:'📖',name:'Music Theory',desc:'Step-by-step lessons covering the staff, accidentals, scales, time signatures, intervals, and the circle of fifths'},
+        {go:"openClefPrep()",icon:'📜',name:'Selovano Tests',desc:'Our sister app: revise the words and signs for ABRSM Music Theory Grades 1 to 5, with practice tests. Opens in a new tab.'},
         {go:"startFromHome('exercises')",icon:'📝',name:'Grade Exercises',desc:'Theory questions for Grades 1 to 6. Pick the right answer.'},
         {go:"startFromHome('songs')",icon:'🎵',name:'Song Library',desc:'Pick a song, see the notes on the staff, and play along at your own pace — the app waits for each note'},
         {go:"render('homework')",icon:'🖨️',name:'Printable Homework',desc:'Make a printable worksheet (with answer key) for notes, intervals or chords at your level — practise away from the screen'},
@@ -5373,7 +5378,7 @@ function render(page) {
       items.push({go:"render('applause')",icon:'👏',name:'Applause' + (apNew ? ' · ' + apNew + ' new' : ''),desc:currentUser ? 'Add friends with a code and send each other a clap. Only an icon is sent — no names, no messages' : 'Sign in to send claps to friends'});
       if (showPebbles()) items.push({go:"startFromHome('wardrobe')",icon:'👗',name:'Pebbles Wardrobe',desc:'Six outfits for your dino — Classic, Cool, Party, Pirate, Space, and Winter'});
       items.splice(1, 0, {go:"render('weekly')",icon:'📋',name:'My Week',desc:'Your last 7 days: minutes, games, best scores and tricky notes. Copy it to send to your teacher'});
-      items.push({go:"render('install')",icon:'📲',name:'Get the App',desc:'Put PianoMind on your phone, tablet or computer — then it opens even without internet'});
+      items.push({go:"render('install')",icon:'📲',name:'Get the App',desc:'Put Selovano on your phone, tablet or computer — then it opens even without internet'});
       items.push({go:"fbOpen()",icon:'💬',name:'Send Feedback',desc:'Found a bug or have an idea? Tell us. No name or email is sent'});
       items.push({go:"startFromHome('settings')",icon:'⚙️',name:'Settings',desc:'Switch between Cartoon, Smooth, and Neon modes — change themes, toggle Pebbles, and more'});
     } else {
@@ -6015,7 +6020,7 @@ function render(page) {
     h += `<button class="btn btn-blue btn-wide" onclick="S.tutorialStep=0;render('tutorial')">Replay Tutorial</button>`;
     h += `</div>`;
 
-    h += `<button class="btn btn-blue btn-wide" style="margin-top:0.4rem" onclick="render('about')">All About PianoMind Studios</button>`;
+    h += `<button class="btn btn-blue btn-wide" style="margin-top:0.4rem" onclick="render('about')">All About Selovano</button>`;
 
     // Account
     h += `<div class="card">`;
@@ -6302,7 +6307,7 @@ function render(page) {
 
   // ── PRIVACY ──
   else if (page === 'privacy') {
-    h += `<h1>🔒 Privacy</h1><div class="card pv"><p class="pv-date">Last updated: 11 October 2026</p><h2 class="pv-h">The short version</h2><p class="pv-p">PianoMind Studios is a free piano practice app. There are no ads. We do not sell your data. We do not track you around the internet.</p><p class="pv-p">You can play as a <strong>guest</strong>. Then nothing leaves your device, unless you choose to send feedback.</p><h2 class="pv-h">What we save if you make an account</h2><p class="pv-p"><strong>Your email address</strong>, so you can sign in. If you sign in with Google, Google tells us your email and name.</p><p class="pv-p"><strong>The name you type</strong> in the app.</p><p class="pv-p"><strong>Your practice progress:</strong> scores, XP, levels, streaks, trophies, and settings like your theme and piano sound.</p><p class="pv-p"><strong>Your profile picture</strong>, if you upload one. It is made small before saving. Only you see it.</p><p class="pv-p"><strong>Applause</strong> (only if you use it): your 6-letter friend code, the nicknames you give friends, and the claps you get. A clap is only an icon. No names or messages are ever sent.</p><h2 class="pv-h">Feedback</h2><p class="pv-p">If you tap <strong>Send Feedback</strong>, we save what you type, the kind of note (bug, idea and so on), the last game you played, and the time.</p><p class="pv-p">We do <strong>not</strong> save your name, email or account with it. So please don't type anything private.</p><p class="pv-p">Only the app's owner can read feedback. Because it has no name on it, we can't find one person's message to delete it later.</p><h2 class="pv-h">Where it is kept</h2><p class="pv-p">On your device, so the app works offline.</p><p class="pv-p">In <strong>Google Firebase</strong>, a service run by Google that stores accounts and data for apps. Safety rules let each person read and change only their own data.</p><h2 class="pv-h">Other services the app talks to</h2><p class="pv-p"><strong>Google Fonts</strong> (the letters you see) and <strong>Firebase</strong> code are loaded from Google. Like any website, Google can see your device's internet address when this happens.</p><p class="pv-p"><strong>GitHub Pages</strong> hosts the app's files.</p><h2 class="pv-h">Who can see your data</h2><p class="pv-p">Only you, when signed in. The app's owner can see the list of accounts in Firebase to keep the app running. We never share it with anyone else.</p><h2 class="pv-h">How to delete everything</h2><p class="pv-p">In the app: <strong>Me → Settings → Delete my account</strong>. This deletes your account, your progress, your friend code and your claps.</p><p class="pv-p">Or open this link and sign in: <a href="https://vanjdroid.github.io/pianomind-studios/piano_mind.html#delete">vanjdroid.github.io/pianomind-studios/piano_mind.html#delete</a></p><p class="pv-p">Guests: <strong>Settings → Delete everything on this device</strong>.</p><p class="pv-p">We keep your data until you delete it.</p><h2 class="pv-h">Kids</h2><p class="pv-p">This app is made for children. Kids, please ask a parent or carer before you make an account. Guest mode needs no account at all.</p></div>`;
+    h += `<h1>🔒 Privacy</h1><div class="card pv"><p class="pv-date">Last updated: 11 October 2026</p><h2 class="pv-h">The short version</h2><p class="pv-p">Selovano is a free piano practice app. There are no ads. We do not sell your data. We do not track you around the internet.</p><p class="pv-p">You can play as a <strong>guest</strong>. Then nothing leaves your device, unless you choose to send feedback.</p><h2 class="pv-h">What we save if you make an account</h2><p class="pv-p"><strong>Your email address</strong>, so you can sign in. If you sign in with Google, Google tells us your email and name.</p><p class="pv-p"><strong>The name you type</strong> in the app.</p><p class="pv-p"><strong>Your practice progress:</strong> scores, XP, levels, streaks, trophies, and settings like your theme and piano sound.</p><p class="pv-p"><strong>Your profile picture</strong>, if you upload one. It is made small before saving. Only you see it.</p><p class="pv-p"><strong>Applause</strong> (only if you use it): your 6-letter friend code, the nicknames you give friends, and the claps you get. A clap is only an icon. No names or messages are ever sent.</p><h2 class="pv-h">Feedback</h2><p class="pv-p">If you tap <strong>Send Feedback</strong>, we save what you type, the kind of note (bug, idea and so on), the last game you played, and the time.</p><p class="pv-p">We do <strong>not</strong> save your name, email or account with it. So please don't type anything private.</p><p class="pv-p">Only the app's owner can read feedback. Because it has no name on it, we can't find one person's message to delete it later.</p><h2 class="pv-h">Where it is kept</h2><p class="pv-p">On your device, so the app works offline.</p><p class="pv-p">In <strong>Google Firebase</strong>, a service run by Google that stores accounts and data for apps. Safety rules let each person read and change only their own data.</p><h2 class="pv-h">Other services the app talks to</h2><p class="pv-p"><strong>Google Fonts</strong> (the letters you see) and <strong>Firebase</strong> code are loaded from Google. Like any website, Google can see your device's internet address when this happens.</p><p class="pv-p"><strong>GitHub Pages</strong> hosts the app's files.</p><h2 class="pv-h">Who can see your data</h2><p class="pv-p">Only you, when signed in. The app's owner can see the list of accounts in Firebase to keep the app running. We never share it with anyone else.</p><h2 class="pv-h">How to delete everything</h2><p class="pv-p">In the app: <strong>Me → Settings → Delete my account</strong>. This deletes your account, your progress, your friend code and your claps.</p><p class="pv-p">Or open this link and sign in: <a href="https://vanjdroid.github.io/selovano/piano_mind.html#delete">vanjdroid.github.io/selovano/piano_mind.html#delete</a></p><p class="pv-p">Guests: <strong>Settings → Delete everything on this device</strong>.</p><p class="pv-p">We keep your data until you delete it.</p><h2 class="pv-h">Kids</h2><p class="pv-p">This app is made for children. Kids, please ask a parent or carer before you make an account. Guest mode needs no account at all.</p></div>`;
     h += `<button class="btn btn-lilac btn-wide" onclick="if(location.hash)history.replaceState(null,'',location.pathname);render(currentUser||isGuest()?'settings':'login')">⬅ Back</button>`;
   }
 
@@ -6433,10 +6438,10 @@ function render(page) {
     if (isInstalledApp()) {
       h += `<p class="speech"><strong>You already have it!</strong> You are using the app version right now.</p>`;
     } else {
-      h += `<p class="speech">Put PianoMind on your home screen. It opens like a real app.</p>`;
+      h += `<p class="speech">Put Selovano on your home screen. It opens like a real app.</p>`;
       h += `<p class="speech">After you open it once with internet, it works offline too.</p>`;
       if (installPromptEvent) {
-        h += `<button class="btn btn-mint btn-wide" style="margin-top:0.6rem" onclick="installApp()">Install PianoMind</button>`;
+        h += `<button class="btn btn-mint btn-wide" style="margin-top:0.6rem" onclick="installApp()">Install Selovano</button>`;
       }
     }
     h += `</div>`;
@@ -6464,10 +6469,11 @@ function render(page) {
       h += `</div>`;
     }
     h += `<div class="card">`;
-    h += `<p style="font-size:1.15rem;line-height:1.6;color:#0f2744;font-weight:700;margin:0.4rem 0">Welcome to PianoMind Studios\u2014where musical discovery meets play!</p>`;
+    h += `<p style="font-size:1.15rem;line-height:1.6;color:#0f2744;font-weight:700;margin:0.4rem 0">Welcome to Selovano\u2014where musical discovery meets play!</p>`;
     h += `<p class="made-by">🎹 Made by <strong>Amaya Theresa Jobin</strong></p>`;
-    h += `<p style="font-size:1.05rem;line-height:1.7;color:#2c3e50;margin:0.8rem 0">Designed specifically for children, PianoMind Studios turns learning music into an exciting, interactive adventure. Through fun, game-based activities, young learners build real musical skills while exploring a vibrant world where they can customise their own unique characters, unlock achievements, and grow at their own pace.</p>`;
-    h += `<p style="font-size:1.05rem;line-height:1.7;color:#2c3e50;margin:0.8rem 0">As every child\u2019s musical journey unfolds, PianoMind Studios evolves right alongside them. We are continuously improving our platform, adding new features, and listening closely to feedback from families and educators to make the experience even more magical.</p>`;
+    h += `<p class="made-by">📜 Sister app: <a href="${CLEFPREP_URL}" target="_blank" rel="noopener">Selovano Tests</a>, for theory words, Grades 1 to 5</p>`;
+    h += `<p style="font-size:1.05rem;line-height:1.7;color:#2c3e50;margin:0.8rem 0">Designed specifically for children, Selovano turns learning music into an exciting, interactive adventure. Through fun, game-based activities, young learners build real musical skills while exploring a vibrant world where they can customise their own unique characters, unlock achievements, and grow at their own pace.</p>`;
+    h += `<p style="font-size:1.05rem;line-height:1.7;color:#2c3e50;margin:0.8rem 0">As every child\u2019s musical journey unfolds, Selovano evolves right alongside them. We are continuously improving our platform, adding new features, and listening closely to feedback from families and educators to make the experience even more magical.</p>`;
     h += `</div>`;
     h += `<div class="card">`;
     h += `<p style="font-size:0.95rem;line-height:1.6;color:#2c3e50;margin:0.2rem 0"><strong>Piano sound:</strong> Salamander Grand Piano by Alexander Holm, used under the Creative Commons Attribution 3.0 licence (CC BY 3.0).</p><p style="font-size:0.95rem;line-height:1.6;color:#2c3e50;margin:0.6rem 0 0.2rem"><strong>Hanon exercises:</strong> notes and fingering from C.-L. Hanon, <em>The Virtuoso Pianist</em> (Schirmer, 1900), as typeset by the <a href="https://www.mutopiaproject.org/" target="_blank" rel="noopener">Mutopia Project</a> under CC BY-SA 4.0.</p><p style="font-size:0.95rem;line-height:1.6;color:#2c3e50;margin:0.6rem 0 0.2rem"><strong>Please note:</strong> This app helps you practise skills like those in graded aural tests. It is not affiliated with, endorsed by, or using material from any exam board.</p>`;
@@ -7372,7 +7378,7 @@ function render(page) {
     h = h.replaceAll('Pebbles wants to know', 'Think about it');
     h = h.replaceAll('Pebbles is so impressed', 'Impressive');
     h = h.replaceAll('Even Pebbles gets confused', 'Everyone gets confused');
-    h = h.replaceAll('Pebbles', 'PianoMind');
+    h = h.replaceAll('Pebbles', 'Selovano');
   }
 
   // Keep emojis in titles full-colour (the title gradient would paint over them)
@@ -7519,14 +7525,14 @@ function setHomeTab(tab) {
 
 function shareScore(game, score, total) {
   var pct = Math.round(score / total * 100);
-  var text = 'PianoMind Studios — ' + game + '\n' + (S.name || 'Student') + ': ' + score + '/' + total + ' (' + pct + '%) first-try correct.\n';
+  var text = 'Selovano — ' + game + '\n' + (S.name || 'Student') + ': ' + score + '/' + total + ' (' + pct + '%) first-try correct.\n';
   if (S.roundGame === game && S.roundMisses) {
     if (S.roundMisses.length) {
       text += 'Needed help with:\n';
       S.roundMisses.forEach(function(m) { text += '- ' + m.right + ' (first answered ' + m.yours + ')\n'; });
     } else text += 'No mistakes!\n';
   }
-  text += 'Try it: https://vanjdroid.github.io/pianomind-studios/';
+  text += 'Try it: https://vanjdroid.github.io/selovano/';
   if (navigator.clipboard) {
     navigator.clipboard.writeText(text).then(function() {
       alert('Score copied — paste it anywhere to share!');
@@ -7625,7 +7631,7 @@ function finishTimeAttack() {
 }
 function taReportText() {
   const acc = S.taTries ? Math.round(S.taScore / S.taTries * 100) : 0;
-  let t = `PianoMind Studios — Time Attack (${TA_MODES[S.taMode].name})\n`;
+  let t = `Selovano — Time Attack (${TA_MODES[S.taMode].name})\n`;
   t += `${S.name || 'Student'}: ${S.taScore} correct in ${TA_SECONDS} seconds (${S.taTries} tried, ${acc}% accuracy). Best: ${Math.max(S.taScore, S.taPrevBest || 0)}.\n`;
   if (S.taMisses.length) {
     t += `Missed:\n`;
@@ -8532,7 +8538,15 @@ function startMetro() {
 }
 
 // Speed Demon achievement — metronome set above 180 BPM
+let lastBpmEgg = 0;
+function bpmEggs() {
+  if (S.metroBpm === lastBpmEgg) return;
+  lastBpmEgg = S.metroBpm;
+  if (S.metroBpm >= 240) foundSecret('maxspeed', '🚀', 'Top speed!', '240 beats per minute is as fast as this metronome goes. That is 4 clicks every second!');
+  else if (S.metroBpm <= 30) foundSecret('snail', '🐌', 'Snail mode!', '30 beats per minute is the slowest this metronome goes. One click every 2 seconds.');
+}
 function checkSpeedDemon() {
+  bpmEggs();
   if (S.metroBpm > 180) {
     const data = loadScores();
     if ((data._maxBpm || 0) < S.metroBpm) {
@@ -8804,13 +8818,13 @@ function applyMode() {
   }
 }
 
-// Phones held upright: use background pictures without the "PianoMind Studios" words,
+// Use the background pictures without words (the wide ones still say the old name),
 // so the words don't sit behind page titles.
 function bgUrl(img) {
   const phone = { 'background.png?v=2': 'background_phone.png', 'bg_sunset.jpg': 'bg_sunset_phone.jpg', 'bg_forest.jpg': 'bg_forest_phone.jpg',
     'bg_galaxy.jpg': 'bg_galaxy_phone.jpg', 'bg_candy.jpg': 'bg_candy_phone.jpg', 'bg_smooth.jpg': 'bg_smooth_phone.jpg',
     'bg_neon.png': '' };   // neon on phones: plain dark background
-  const im = window.matchMedia('(max-width: 700px)').matches && img in phone ? phone[img] : img;
+  const im = img in phone ? phone[img] : img;   // the wide pictures still say the old name, so every screen uses these
   return im ? `url('${im}')` : 'none';
 }
 try { window.matchMedia('(max-width: 700px)').addEventListener('change', () => applyMode()); } catch(e) {}

@@ -1,9 +1,15 @@
 @echo off
-title Publish PianoMind Studios
+title Publish Selovano
 cd /d "%~dp0"
 
+rem After the GitHub repository is renamed, point this folder at the new name.
+set "GIT_TERMINAL_PROMPT=0"
+git ls-remote https://github.com/vanjdroid/selovano.git >nul 2>&1
+if not errorlevel 1 git remote set-url origin https://github.com/vanjdroid/selovano.git
+set "GIT_TERMINAL_PROMPT="
+
 echo ==========================================
-echo   Publish PianoMind Studios to the website
+echo   Publish Selovano to the website
 echo ==========================================
 echo.
 echo Files that changed:
@@ -43,7 +49,7 @@ if errorlevel 1 (
 ) else (
   echo.
   echo Done! The site updates in about 1-2 minutes:
-  echo https://vanjdroid.github.io/pianomind-studios/
+  echo https://vanjdroid.github.io/selovano/
 )
 echo.
 pause
